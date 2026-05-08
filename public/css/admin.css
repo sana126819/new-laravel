@@ -1,0 +1,543 @@
+/* ============================================
+   FILE: public/css/admin.css
+   COMPLETE LUXURY ADMIN PANEL DESIGN
+   THEME: Warm Gold / Earthy Boutique
+   ============================================ */
+
+/* ============================================
+   RESET
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   ROOT COLORS
+   ============================================ */
+:root {
+    --gold-soft: #f0e5d8;
+    --gold-deep: #b8863a;
+    --gold-dark: #9a6f2f;
+
+    --orange-warm: #c9512a;
+    --orange-soft: #da784f;
+
+    --brown-warm: #5c3a1a;
+    --brown-dark: #3d2510;
+
+    --cream: #faf5ea;
+    --white: #ffffff;
+
+    --text-dark: #2d2418;
+    --text-light: #6b5a48;
+
+    --border: #e7d7c3;
+
+    --success: #7b8f4e;
+    --danger: #b84a3a;
+
+    --shadow: rgba(0,0,0,0.06);
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+}
+
+/* ============================================
+   ADMIN CONTAINER
+   ============================================ */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(
+        135deg,
+        var(--brown-warm) 0%,
+        var(--brown-dark) 100%
+    );
+
+    color: white;
+
+    position: fixed;
+    height: 100vh;
+
+    overflow-y: auto;
+
+    box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+
+    animation: slideIn 0.4s ease-out;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    padding: 28px 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-header h2 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold-soft);
+}
+
+/* Navigation */
+.sidebar-nav {
+    padding: 20px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    color: #e9d9c7;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateX(4px);
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background: var(--gold-deep);
+    color: white;
+
+    box-shadow: 0 4px 12px rgba(184,134,58,0.25);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    padding: 30px;
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.top-bar {
+    background: #fffdf9;
+
+    padding: 18px 24px;
+
+    border-radius: 16px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 4px 12px var(--shadow);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar h1 {
+    font-size: 28px;
+    color: var(--brown-warm);
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+    background: #fffdf9;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 4px 12px var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    animation: fadeIn 0.4s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(184,134,58,0.12);
+}
+
+.card h3 {
+    color: var(--brown-warm);
+    margin-bottom: 18px;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f7efe4;
+
+    color: var(--brown-warm);
+
+    font-weight: 600;
+}
+
+td {
+    color: var(--text-light);
+}
+
+tr {
+    transition: background 0.2s ease;
+}
+
+tr:hover {
+    background: rgba(240,229,216,0.35);
+}
+
+/* Table Row Animation */
+tbody tr {
+    animation: rowFade 0.25s ease-out;
+    animation-fill-mode: backwards;
+}
+
+tbody tr:nth-child(1) { animation-delay: 0.05s; }
+tbody tr:nth-child(2) { animation-delay: 0.10s; }
+tbody tr:nth-child(3) { animation-delay: 0.15s; }
+tbody tr:nth-child(4) { animation-delay: 0.20s; }
+tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    display: inline-block;
+
+    font-size: 14px;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Primary */
+.btn-primary {
+    background: var(--gold-deep);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--gold-dark);
+    animation: pulse 0.3s ease;
+}
+
+/* Edit */
+.btn-edit {
+    background: var(--orange-soft);
+    color: white;
+}
+
+.btn-edit:hover {
+    background: var(--orange-warm);
+}
+
+/* Delete */
+.btn-delete {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #962f20;
+    animation: shake 0.3s ease;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--brown-warm);
+
+    font-weight: 600;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #d8c5af;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    background: #fffdf9;
+
+    color: var(--text-dark);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+
+    border-color: var(--gold-deep);
+
+    box-shadow:
+        0 0 0 4px rgba(184,134,58,0.12);
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    padding: 16px 18px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #edf4df;
+
+    border: 1px solid #d7e6ba;
+
+    color: #556b2f;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.badge-success {
+    background: #e9f4db;
+    color: #556b2f;
+}
+
+.badge-warning {
+    background: #fff1dd;
+    color: #b06a1d;
+}
+
+.badge-danger {
+    background: #ffe3df;
+    color: #a7372b;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sidebar Slide */
+@keyframes slideIn {
+    from {
+        transform: translateX(-280px);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Pulse */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Shake */
+@keyframes shake {
+    0%,100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+/* Row Fade */
+@keyframes rowFade {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #efe4d5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c6a06d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a87f47;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 82px;
+    }
+
+    .sidebar-header h2 {
+        display: none;
+    }
+
+    .sidebar-nav a span:last-child {
+        display: none;
+    }
+
+    .sidebar-nav a {
+        justify-content: center;
+    }
+
+    .main-content {
+        margin-left: 82px;
+        padding: 18px;
+    }
+
+    .top-bar h1 {
+        font-size: 20px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
